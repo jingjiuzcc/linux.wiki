@@ -10,6 +10,9 @@ sudo apt-key add nginx_signing.key
 deb http://nginx.org/packages/ubuntu/ codename nginx
 deb-src http://nginx.org/packages/ubuntu/ codename nginx
 ```
+#### 更新源
+'sudo apt update'
+
 #### 执行
 `sudo apt-get install nginx`
 ***
