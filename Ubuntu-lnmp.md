@@ -58,8 +58,29 @@ sudo apt install php7.2-mysql php7.2-fpm php7.2-curl php7.2-xml php7.2-gd php7.2
 
 ***
 # 修改nginx配置
+#### 修改nginx的fastcgi_pass为:
 ```
-1. sudo vim /etc/nginx/sites-available/default # 增加index.php、启动fastcgi_pass、deny all等
-2. sudo service nginx restart # 重启服务
+fastcgi_pass   unix:/run/php/php7.2-fpm.sock;
 ```
+#### 修改/etc/nginx/conf.d文件夹下的配置文件:
+```
+location ~ \.php$ {
+        root           /www/wwwroot/test;
+        fastcgi_pass   unix:/run/php/php7.2-fpm.sock;
+        fastcgi_index  index.php;
+        fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include        fastcgi_params;
+    }
+```
+
+#### 将 /etc/php/7.2/fpm/pool.d修改为:
+```
+listen.owner = nginx
+listen.group = nginx
+重启nginx： sudo service nginx restart
+```
+
+
+
+
 
