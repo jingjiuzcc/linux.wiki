@@ -64,6 +64,14 @@ fastcgi_pass   unix:/run/php/php7.2-fpm.sock;
 ```
 #### 修改/etc/nginx/conf.d文件夹下的配置文件:
 ```
+location / {
+        root   /www/wwwroot/laravel58/public;
+        index  index.html index.php index.htm;
+
+        # 所有请求将会引导至index.php
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
 location ~ \.php$ {
         root           /www/wwwroot/test;
         fastcgi_pass   unix:/run/php/php7.2-fpm.sock;
