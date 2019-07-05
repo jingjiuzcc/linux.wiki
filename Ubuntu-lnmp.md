@@ -47,15 +47,16 @@ systemctl status mysql.service
 
 使用mysqladmin工具查看数据库状态: sudo mysqladmin -p -u root version
 ```
+***
 
 # php
+#### apt安装php以及扩展包
 ```
-1. sudo apt install php-fpm php-mysql
-2. sudo vim /etc/php/7.2/fpm/php.ini # 修改为cgi.fix_pathinfo=0
-3. sudo service php7.2-fpm restart # 重启服务
-
+sudo apt install php7.2-mysql php7.2-fpm php7.2-curl php7.2-xml php7.2-gd php7.2-mbstring php-memcached php7.2-zip
 ```
 
+
+***
 # 修改nginx配置
 ```
 1. sudo vim /etc/nginx/sites-available/default # 增加index.php、启动fastcgi_pass、deny all等
