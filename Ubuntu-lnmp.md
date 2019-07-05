@@ -20,10 +20,32 @@ deb-src http://nginx.org/packages/ubuntu/ codename nginx
 
 
 # mysql
+#### 安装mysql
 ```
-1. sudo apt install mysql-server
-2. sudo vim /etc/mysql/debian.cnf # 查看默认用户密码
-3. mysql> update mysql.user set authentication_string=password('root') where user='root' and Host = 'localhost';
+sudo apt install mysql-server
+```
+#### 运行安全脚本
+```
+sudo mysql_secure_installation
+```
+#### 调整用户认证和权限
+```
+进入数据库: sudo mysql
+查看认证方式: SELECT user,authentication_string,plugin,host FROM mysql.user;
+设置成密码认证: ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+重新加载数据库: FLUSH PRIVILEGES;
+```
+#### 创建新用户并授权
+```
+使用root进入数据库:
+CREATE USER 'sammy'@'localhost' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
+```
+#### 查看数据库运行状态（非必须）
+```
+systemctl status mysql.service
+
+使用mysqladmin工具查看数据库状态: sudo mysqladmin -p -u root version
 ```
 
 # php
