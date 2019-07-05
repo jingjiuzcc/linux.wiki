@@ -82,6 +82,8 @@ listen.group = nginx
 #### 安装composer 
 ```
 [composer中国镜像](https://pkg.phpcomposer.com/#how-to-install-composer)
+
+切换阿里源: composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
 ```
 
 
