@@ -79,7 +79,10 @@ listen.owner = nginx
 listen.group = nginx
 重启nginx： sudo service nginx restart
 ```
-
+#### 安装composer 
+```
+[composer中国镜像](https://pkg.phpcomposer.com/#how-to-install-composer)
+```
 
 
 
