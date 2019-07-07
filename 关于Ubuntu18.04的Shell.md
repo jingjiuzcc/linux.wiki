@@ -1,26 +1,26 @@
-## 查看系统当前使用的shell
+### 查看系统当前使用的shell
 `echo $SHELL`
 
-## 查看系统是否安装了zsh
+### 查看系统是否安装了zsh
 `cat /etc/shells`
 
-## 若没有，则安装zsh
+### 若没有，则安装zsh
 `sudo apt install zsh`
 
-## 切换shell为zsh
+### 切换shell为zsh
 ` chsh -s /bin/zsh`
 
-## 安装 oh my zsh
+### 安装 oh my zsh
 `wget https://github.com/robbyrussell/oh-my-zsh/raw/master/tools/install.sh -O - | sh`
 
-## 修改主题
+### 修改主题
 ` vim ~/.zshrc ` <br>
 `ZSH_THEME="ys"`
 
-## 更新配置
+### 更新配置
 `source .zshrc`
 
-## 安装自动补齐插件
+### 安装自动补齐插件
 **incr.zsh下载**
 `wget http://mimosa-pudica.net/src/incr-0.2.zsh `
 
