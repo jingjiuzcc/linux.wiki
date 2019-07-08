@@ -93,6 +93,20 @@ listen.group = nginx
 切换阿里源: composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
 ```
 
-
+### 附:
+_卸载nginx_
+```
+sudo apt-get remove nginx nginx-common # 卸载删除除了配置文件以外的所有文件
+sudo apt-get purge nginx nginx-common # 卸载所有东东，包括删除配置文件
+```
+_ssh自动掉线_
+```
+ssh上：
+ServerAliveInterval 30
+ServerAliveCountMax 999
+或者sshd上:
+ClientAliveInterval 30
+ClientAliveCountMax 6
+```
 
 
