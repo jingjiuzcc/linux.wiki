@@ -42,11 +42,10 @@ CREATE USER 'sammy'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```
 #### 查看数据库运行状态（非必须）
-```
-systemctl status mysql.service
+`sudo service mysql status`
 
-使用mysqladmin工具查看数据库状态: sudo mysqladmin -p -u root version
-```
+_使用mysqladmin工具查看数据库状态: _
+`sudo mysqladmin -p -u root version`
 ***
 
 # php
