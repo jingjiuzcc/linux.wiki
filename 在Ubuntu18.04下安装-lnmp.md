@@ -100,8 +100,9 @@ sudo apt-get remove nginx nginx-common # 卸载删除除了配置文件以外的
 sudo apt-get purge nginx nginx-common # 卸载所有东东，包括删除配置文件
 ```
 _ssh自动掉线_
+
 ```
-ssh上：
+ssh上配置/etc/ssh/sshd_config文件：
 ServerAliveInterval 30
 ServerAliveCountMax 999
 或者sshd上:
