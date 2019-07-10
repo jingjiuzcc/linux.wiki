@@ -24,6 +24,9 @@
 **incr.zsh下载**
 `wget http://mimosa-pudica.net/src/incr-0.2.zsh `
 
+**创建incr文件夹**
+`mkdir .oh-my-zsh/plugins/incr`
+
 **移动至插件库**
 `mv ./incr-0.2.zsh  ./.oh-my-zsh/plugins/incr `
 
