@@ -38,3 +38,10 @@ sudo make install
 sudo vim /etc/php/lib/php.ini
 extension=swoole
 ```
+***
+## 查看之前编译的参数
+```
+php -i |grep 'Configure'
+```
+
+
