@@ -135,4 +135,23 @@ ClientAliveInterval 30
 ClientAliveCountMax 6
 ```
 
+#### Ubuntu下安装swoole
+1. 下载后cd目录
+1. 执行`phpize7.2`生成configure
+1. 执行`./configure --with-php-config=/usr/bin/php-config7.2`
+1. 执行`sudo make`  和 `sudo make install`
+1. 创建swoole.ini文件
+```
+cd /etc/php/7.2/fpm/conf.d/
+sudo touch swoole.ini
+sudo chmod -R 777 swoole.ini
+vim swoole.ini->增加extension=swoole.so
+
+```
+1. php.ini添加扩展
+```
+vi /etc/php/7.2/cli/php.ini
+添加扩展 extension=swoole.so
+```
+
 
