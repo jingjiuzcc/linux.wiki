@@ -164,5 +164,10 @@ tar xf node-v10.16.0.tar.zx
 sudo ln -s /opt/node-v10.16.0/bin/npm /usr/local/bin/
 sudo ln -s /opt/node-v10.16.0/bin/node /usr/local/bin/
 ```
+#### 安装phpMyAdmin
+1. 官网下载并解压至/opt目录
+1. 配置nginx
+1. 修改phpMyAdmin/libraries/config.default.php`$cfg['blowfish_secret'] = '32位以上';`
+
 
 
