@@ -1,3 +1,14 @@
+# 安装chrome
+#### 下载源加入列表,以及下载密匙
+```
+sudo wget http://www.linuxidc.com/files/repo/google-chrome.list -P /etc/apt/sources.list.d/
+wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+```
+#### 更新源并安装
+```
+sudo apt-get update
+sudo apt-get install google-chrome-stable
+```
 
 # nginx
 #### 执行
