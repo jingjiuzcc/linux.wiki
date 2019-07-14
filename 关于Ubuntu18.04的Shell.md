@@ -1,3 +1,12 @@
+### 解决Ubuntu合上注销
+```
+sudo vim /etc/systemd/logind.conf 
+将#HandleLidSwitch=suspend改为
+HandleLidSwitch=ignore
+重启后生效:
+service systemd-logind restart
+```
+
 ### 查看系统当前使用的shell
 `echo $SHELL`
 
