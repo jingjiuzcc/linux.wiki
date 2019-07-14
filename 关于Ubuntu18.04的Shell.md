@@ -39,7 +39,7 @@ service systemd-logind restart
 **移动至插件库**
 `mv ./incr-0.2.zsh  ./.oh-my-zsh/plugins/incr `
 
-**添加至~/.zshrc文件**
+**添加至~/.zshrc文件末尾**
 `source ~/.oh-my-zsh/plugins/incr/incr*.zsh`
 
 **更新配置**
