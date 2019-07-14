@@ -56,28 +56,42 @@ sudo apt install php7.2-mysql php7.2-fpm php7.2-curl php7.2-xml php7.2-gd php7.2
 
 
 ***
-# 修改nginx配置
-#### 修改nginx的fastcgi_pass为:
-```
-fastcgi_pass   unix:/run/php/php7.2-fpm.sock;
-```
-#### 修改/etc/nginx/conf.d文件夹下的配置文件:
-```
-location / {
-        root   /www/wwwroot/laravel58/public;
-        index  index.html index.php index.htm;
 
-        # 所有请求将会引导至index.php
+### 修改/etc/nginx/conf.d文件夹下的配置文件:
+```
+server {
+    listen 80;
+    server_name example.com;
+    root /example.com/public;
+
+    add_header X-Frame-Options "SAMEORIGIN";
+    add_header X-XSS-Protection "1; mode=block";
+    add_header X-Content-Type-Options "nosniff";
+
+    index index.html index.htm index.php;
+
+    charset utf-8;
+
+    location / {
         try_files $uri $uri/ /index.php?$query_string;
     }
 
-location ~ \.php$ {
-        root           /www/wwwroot/test;
-        fastcgi_pass   unix:/run/php/php7.2-fpm.sock;
-        fastcgi_index  index.php;
-        fastcgi_param  SCRIPT_FILENAME $document_root$fastcgi_script_name;
-        include        fastcgi_params;
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location = /robots.txt  { access_log off; log_not_found off; }
+
+    error_page 404 /index.php;
+
+    location ~ \.php$ {
+        fastcgi_pass unix:/var/run/php/php7.2-fpm.sock;
+        fastcgi_index index.php;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        include fastcgi_params;
     }
+
+    location ~ /\.(?!well-known).* {
+        deny all;
+    }
+}
 ```
 
 #### 将 /etc/php/7.2/fpm/pool.d修改为:
