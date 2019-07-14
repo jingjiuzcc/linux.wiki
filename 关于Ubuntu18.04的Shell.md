@@ -7,7 +7,7 @@ HandleLidSwitch=ignore
 service systemd-logind restart
 ```
 
-### 查看系统当前使用的shell
+## 查看系统当前使用的shell [参考](https://www.jianshu.com/p/d194d29e488c)
 `echo $SHELL`
 
 ### 查看系统是否安装了zsh
