@@ -137,10 +137,10 @@ ClientAliveCountMax 6
 
 #### Ubuntu下安装swoole
 1. 下载后cd目录
-1. 执行`phpize7.2`生成configure
-1. 执行`./configure --with-php-config=/usr/bin/php-config7.2`
-1. 执行`sudo make`  和 `sudo make install`
-1. 创建swoole.ini文件
+2. 执行`phpize7.2`生成configure
+3. 执行`./configure --with-php-config=/usr/bin/php-config7.2`
+4. 执行`sudo make`  和 `sudo make install`
+5. 创建swoole.ini文件
 ```
 cd /etc/php/7.2/fpm/conf.d/
 sudo touch swoole.ini
@@ -148,10 +148,21 @@ sudo chmod -R 777 swoole.ini
 vim swoole.ini->增加extension=swoole.so
 
 ```
-1. php.ini添加扩展
+6. php.ini添加扩展
 ```
 vi /etc/php/7.2/cli/php.ini
 添加扩展 extension=swoole.so
+```
+#### 安装nodejs
+1. 解压
+```
+tar xf node-v10.16.0.tar.zx
+```
+2. 移至/opt目录
+3. 创建软链接
+```
+sudo ln -s /opt/node-v10.16.0/bin/npm /usr/local/bin/
+sudo ln -s /opt/node-v10.16.0/bin/node /usr/local/bin/
 ```
 
 
