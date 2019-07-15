@@ -111,10 +111,8 @@ listen.owner = nginx
 listen.group = nginx
 重启nginx： sudo service nginx restart
 ```
-#### 安装composer 
+#### 安装composer [安装](https://pkg.phpcomposer.com/#how-to-install-composer)
 ```
-[composer中国镜像](https://pkg.phpcomposer.com/#how-to-install-composer)
-
 切换阿里源: composer config -g repo.packagist composer https://mirrors.aliyun.com/composer/
 ```
 
