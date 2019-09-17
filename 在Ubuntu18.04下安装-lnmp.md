@@ -46,12 +46,24 @@ sudo mysql_secure_installation
 设置成密码认证: ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
 重新加载数据库: FLUSH PRIVILEGES;
 ```
-#### 创建新用户并授权
+#### 创建新用户并授权(本地连接)
 ```
 使用root进入数据库:
 CREATE USER 'sammy'@'localhost' IDENTIFIED BY 'password';
 GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;
 ```
+
+#### 创建远程用户并授权
+vim /etc/mysql/mysql.conf.d/mysqld.cnf 修改
+```
+bind-address            = 0.0.0.0
+```
+使用root进入数据库:
+```
+CREATE USER 'zhaochencheng'@'%' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON *.* TO 'zhaochencheng'@'%' WITH GRANT OPTION;
+```
+
 #### 查看数据库运行状态（非必须）
 `sudo service mysql status`
 
@@ -68,7 +80,7 @@ sudo apt install php7.2-mysql php7.2-fpm php7.2-curl php7.2-xml php7.2-gd php7.2
 
 ***
 
-### 修改/etc/nginx/conf.d文件夹下的配置文件:
+### 增加 /etc/nginx/conf.d文件夹下的配置文件example.conf :
 ```
 server {
     listen 80;
@@ -105,7 +117,7 @@ server {
 }
 ```
 
-#### 将 /etc/php/7.2/fpm/pool.d修改为:
+#### 将vim  /etc/php/7.2/fpm/pool.d/www.conf 修改为:
 ```
 listen.owner = nginx
 listen.group = nginx
