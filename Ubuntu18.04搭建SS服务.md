@@ -1,3 +1,4 @@
+# 通过Ubuntu的apt安装
 ### 下载shadowsocks
 `sudo apt install shadowsocks`
 
@@ -19,7 +20,25 @@
 ### 启动服务
 `sudo ssserver -c /etc/shadowsocks/config.json -d start`
 
-## 安装谷歌BBR
+
+# 或者脚本安装
+## 一、下载
+```
+wget — no-check-certificate -O shadowsocks.sh https://raw.githubusercontent.com/teddysun/shadowsocks_install/master/shadowsocks.sh
+```
+## 二、增加权限
+```
+chmod +x shadowsocks.sh
+```
+
+## 三、安装
+```
+./shadowsocks.sh 2>&1 | tee shadowsocks.log
+```
+
+
+
+## 安装谷歌BBR(19.04以上已自带)
 _使用root用户登录，运行以下命令：_
 `wget --no-check-certificate https://github.com/teddysun/across/raw/master/bbr.sh && chmod +x bbr.sh && ./bbr.sh`
 安装完成后，脚本会提示需要重启 VPS，输入 y 并回车后重启。
