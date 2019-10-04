@@ -72,7 +72,10 @@ _使用mysqladmin工具查看数据库状态: _
 
 #### 若出现禁止root登陆
 ```
-找到mysql安装目录下的my.ini，找到里面的[mysqld] 然后在下面加上这句：skip_grant_tables (启动MySQL服务的时候跳过权限表认证)
+找到mysql安装目录下的my.ini，找到里面的[mysqld] 然后在下面加上这句：
+skip_grant_tables (启动MySQL服务的时候跳过权限表认证)
+
+执行 flush privileges;
 ```
 ***
 
